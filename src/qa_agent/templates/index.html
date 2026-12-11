@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Website QA Agent</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-size='14' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EQA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">SPREADME DIGITAL Practical Prototype</p>
+        <h1>Smart Website QA Agent</h1>
+        <p class="subtitle">
+          Bounded same-origin QA auditing with SSRF protections, deterministic checks, browser inspection, and optional evidence-grounded AI enrichment.
+        </p>
+      </div>
+      <div class="header-badges" aria-label="Configuration bounds">
+        <span class="badge">Max pages: {{ max_crawl_pages }}</span>
+        <span class="badge">Max depth: {{ max_crawl_depth }}</span>
+        <span class="badge">Browser cap: {{ max_browser_pages }}</span>
+        <span class="badge {{ 'badge-ok' if ai_configured else 'badge-muted' }}">
+          AI: {{ 'Configured' if ai_configured else 'Deterministic only' }}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="panel" aria-labelledby="audit-form-heading">
+      <h2 id="audit-form-heading">Start a Website QA Audit</h2>
+      <form id="audit-form" novalidate>
+        <div class="form-row">
+          <div class="field-group field-url">
+            <label for="url-input">Public Website URL (<code>http://</code> or <code>https://</code>)</label>
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              placeholder="https://example.com"
+              autocomplete="url"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="scope-select">Audit Scope</label>
+            <select id="scope-select" name="scope" aria-describedby="scope-help">
+              <option value="site">Whole website (bounded crawl + sitemap)</option>
+              <option value="page">Single page only (no sibling crawl)</option>
+            </select>
+          </div>
+          <div class="field-actions">
+            <button id="submit-btn" type="submit" class="btn-primary">Run QA Audit</button>
+          </div>
+        </div>
+        <p id="scope-help" class="muted" style="margin: 0.45rem 0 0; font-size: 0.85rem;">
+          Whole-site mode discovers pages via sitemap and same-origin links; single-page mode audits only the exact submitted URL without fetching sitemaps or crawling sibling pages.
+        </p>
+
+        <div class="options-row">
+          <label class="checkbox-label" for="browser-checks-input">
+            <input id="browser-checks-input" type="checkbox" checked />
+            <span>Run isolated Playwright checks (console errors, desktop/mobile viewports, accessibility)</span>
+          </label>
+          <label class="checkbox-label" for="ai-enable-input">
+            <input id="ai-enable-input" type="checkbox" {{ 'checked' if ai_configured else '' }} />
+            <span>Enable AI enrichment (requires local provider config; deterministic fallback always active)</span>
+          </label>
+        </div>
+      </form>
+
+      <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+        <strong id="status-stage">Queued</strong>
+        <span id="status-message"></span>
+      </div>
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <section id="results-section" class="hidden" aria-labelledby="results-heading">
+      <div class="results-header">
+        <div>
+          <h2 id="results-heading">Audit Report</h2>
+          <p id="report-meta" class="muted"></p>
+        </div>
+        <div class="export-actions">
+          <a id="export-json-link" class="btn-secondary" href="#" download>Export JSON</a>
+          <a id="export-html-link" class="btn-secondary" href="#" download>Export HTML</a>
+        </div>
+      </div>
+
+      <div class="metrics-grid" id="metrics-grid" aria-label="Audit summary metrics"></div>
+
+      <section id="ai-panel" class="panel ai-panel hidden" aria-labelledby="ai-heading">
+        <div class="panel-header-row">
+          <h3 id="ai-heading">AI Interpretation &amp; Prioritization</h3>
+          <span id="ai-status-pill" class="badge"></span>
+        </div>
+        <p id="ai-summary-text"></p>
+        <div id="ai-priorities-wrap" class="hidden">
+          <h4>Top Recommended Priorities</h4>
+          <ol id="ai-priorities-list"></ol>
+        </div>
+        <div id="ai-clusters-wrap" class="hidden">
+          <h4>Related Issue Clusters</h4>
+          <ul id="ai-clusters-list"></ul>
+        </div>
+      </section>
+
+      <section id="limitations-panel" class="panel limitations-panel hidden" aria-labelledby="limitations-heading">
+        <h3 id="limitations-heading">Scan Scope &amp; Limitations</h3>
+        <ul id="limitations-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="findings-heading">
+        <div class="panel-header-row">
+          <h3 id="findings-heading">Deterministic Evidence-Backed Findings</h3>
+          <span id="findings-count-label" class="muted"></span>
+        </div>
+
+        <div class="filters-row" role="region" aria-label="Filter findings">
+          <div class="field-group">
+            <label for="filter-severity">Severity</label>
+            <select id="filter-severity">
+              <option value="all">All severities</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+              <option value="info">Info</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <div class="field-group field-search">
+            <label for="filter-search">Search URL / Evidence</label>
+            <input id="filter-search" type="search" placeholder="Filter by URL, check, or evidence..." />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Severity</th>
+                <th>Category</th>
+                <th>Issue &amp; Page</th>
+                <th>Deterministic Evidence</th>
+                <th>Suggested Action</th>
+              </tr>
+            </thead>
+            <tbody id="findings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="pages-heading">
+        <h3 id="pages-heading">Audited Pages &amp; Detected CTAs</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>URL</th>
+                <th>HTTP</th>
+                <th>Title</th>
+                <th>H1</th>
+                <th>Links / Images</th>
+                <th>Browser</th>
+                <th>Detected CTAs</th>
+              </tr>
+            </thead>
+            <tbody id="pages-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      Public HTTP/HTTPS origins only. Crawled content is treated as untrusted data; private networks and local metadata targets are blocked.
+    </p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

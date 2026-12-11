@@ -1,0 +1,126 @@
+{
+  "audit_id": "eb38e9eae712",
+  "submitted_url": "https://example.com/",
+  "normalized_url": "https://example.com/",
+  "scope": "page",
+  "status": "completed",
+  "started_at": "2026-12-11T11:48:59.812086Z",
+  "completed_at": "2026-12-11T11:49:01.118646Z",
+  "progress": {
+    "stage": "completed",
+    "message": "Audit complete.",
+    "pages_discovered": 1,
+    "pages_processed": 1
+  },
+  "summary": {
+    "pages_discovered": 1,
+    "pages_audited": 1,
+    "pages_failed": 0,
+    "browser_pages_checked": 1,
+    "total_findings": 5,
+    "by_severity": {
+      "high": 1,
+      "medium": 1,
+      "low": 3
+    },
+    "by_category": {
+      "headings": 1,
+      "metadata": 1,
+      "accessibility": 1,
+      "content": 1,
+      "responsive": 1
+    },
+    "crawl_truncated": false
+  },
+  "pages": [
+    {
+      "url": "https://example.com/",
+      "final_url": "https://example.com/",
+      "status_code": 200,
+      "title": "Example Domain",
+      "meta_description": null,
+      "h1_count": 0,
+      "word_count": 25,
+      "links_found": 0,
+      "images_found": 0,
+      "ctas": [],
+      "browser_checked": true,
+      "error": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "QA-A3CDE1CB",
+      "check_key": "missing_h1",
+      "category": "headings",
+      "severity": "high",
+      "confidence": "confirmed",
+      "title": "Page is missing an H1 heading",
+      "page_url": "https://example.com/",
+      "target_url": null,
+      "evidence": "Found 0 <h1> elements on page.",
+      "suggested_action": "Add one clear <h1> heading describing the primary topic of the page.",
+      "detected_at": "2026-12-11T11:49:00.134786Z"
+    },
+    {
+      "id": "QA-E3EFD1D1",
+      "check_key": "missing_meta_description",
+      "category": "metadata",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Missing or empty meta description",
+      "page_url": "https://example.com/",
+      "target_url": null,
+      "evidence": "<meta name=\"description\"> is absent or has empty content.",
+      "suggested_action": "Add a concise meta description (50-160 characters) summarizing the page.",
+      "detected_at": "2026-12-11T11:49:00.134786Z"
+    },
+    {
+      "id": "QA-AB69469E",
+      "check_key": "missing_main_landmark",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "confirmed",
+      "title": "Page missing <main> landmark",
+      "page_url": "https://example.com/",
+      "target_url": null,
+      "evidence": "No <main> or [role=\"main\"] element detected.",
+      "suggested_action": "Wrap primary page content in a semantic <main> landmark.",
+      "detected_at": "2026-12-11T11:49:00.814390Z"
+    },
+    {
+      "id": "QA-6EF7E53C",
+      "check_key": "thin_page_content",
+      "category": "content",
+      "severity": "low",
+      "confidence": "heuristic",
+      "title": "Page has very little visible text content",
+      "page_url": "https://example.com/",
+      "target_url": null,
+      "evidence": "Extracted 25 visible words after excluding scripts/styles.",
+      "suggested_action": "Verify whether the page is incomplete or relies entirely on client-side JS rendering.",
+      "detected_at": "2026-12-11T11:49:00.135785Z"
+    },
+    {
+      "id": "QA-98B81432",
+      "check_key": "small_tap_target_mobile",
+      "category": "responsive",
+      "severity": "low",
+      "confidence": "heuristic",
+      "title": "Small interactive tap targets detected at mobile width",
+      "page_url": "https://example.com/",
+      "target_url": null,
+      "evidence": "Targets < 24x24px: a(\"Learn more\" 80x21px)",
+      "suggested_action": "Ensure mobile buttons and links meet >=24x24px (ideally 44x44px) touch target sizing.",
+      "detected_at": "2026-12-11T11:49:00.964823Z"
+    }
+  ],
+  "limitations": [
+    "Single-page scope active: audited only the submitted URL without sitemap or sibling-page crawling."
+  ],
+  "ai_status": "disabled",
+  "ai_provider_label": null,
+  "ai_error": null,
+  "ai_enrichment": null,
+  "error": null
+}

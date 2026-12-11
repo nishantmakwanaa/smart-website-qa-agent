@@ -2,24 +2,27 @@
 
 **Rule:** This is an evidence log, not a planned transcript. Add entries only after actual use.
 
-## Environment
-- CLI: Antigravity CLI (reported by candidate; exact version pending).
-- Model label: candidate reports "Gemini 4 Hydrogen"; exact provider/model identifier must be verified from CLI.
-- Effort: candidate reports xhigh; exact setting must be verified.
-- Date/time and commands: pending first session.
+## Verified Environment (checked 2026-12-11)
+- **CLI executable:** `agy.exe` version `1.5.29` (`C:\Users\nisha\AppData\Local\agy\bin\agy.exe`)
+- **CLI available models (`agy models`):** `gemini-4-hydrogen-high`, `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-medium`, `gemini-4-hydrogen-low`
+- **Active CLI configuration (`~/.gemini/antigravity-cli/settings.json`):** `"model": "Gemini 4 Hydrogen (XHigh)"` (`gemini-4-hydrogen-xhigh`)
+- **Installed Python packages (`.venv`):** Python `3.12.10`, `fastapi 0.167.0`, `pydantic 2.14.4`, `httpx 0.29.0`, `beautifulsoup4 4.15.0`, `lxml 6.2.1`, `defusedxml 0.7.1`, `pyspellchecker 0.9.1`, `playwright 1.66.0` (Chromium `160.0.8195.19`), `google-genai 3.9.0`, `openai 3.66.0`, `pytest 9.2.0`, `ruff 0.17.7`
 
 ## Session log
+
 | Date/time | Tool + exact model/config | Task | Prompt or summary | AI contribution | Candidate review / edits / rejected output | Verification |
 |---|---|---|---|---|---|---|
-| Pending | Pending | Pending | Add real entry | Pending | Pending | Pending |
+| 2026-12-11 16:50+05:30 | Antigravity CLI `1.5.29` / `Gemini 4 Hydrogen (XHigh)` (`gemini-4-hydrogen-xhigh`) | T01, T02 — Discovery, Research & Planning | Execute Discovery phase without coding yet: inspect repo, validate requirements against `ASSIGNMENT-SOURCE.md`, identify gaps, research architecture, verify CLI model/config, and produce implementation plan | Inspected repo & CLI; researched current official docs (catching retired `gemini-2.5-flash` and Playwright `route.continue_()` redirect SSRF risk); updated `01-discovery.md`–`07-execution-log.md` | Candidate reviewed and approved plan (`"ok bro approved start creating"`) | Verified via `agy --version`, `agy models`, `settings.json`, `git log`, web doc searches |
+| 2026-12-11 17:05+05:30 | Antigravity CLI `1.5.29` / `Gemini 4 Hydrogen (XHigh)` (`gemini-4-hydrogen-xhigh`) | T03–T10 — Whole-site MVP Implementation, Security Review & Debugging | Implement M1–M6 incrementally: skeleton, URL policy + IP-pinned fetcher, bounded crawler, deterministic HTML/link/spelling checks, FastAPI + accessible UI, Playwright browser checks, AI enrichment adapter + fallbacks, tests & debugging investigation | Generated `pyproject.toml`, `src/qa_agent/*`, `tests/*`. Caught and fixed 3 defects during testing/review: (1) AI initially subclassed `UnsafeURLError(ValueError)` inside `try/except ValueError` around `ipaddress.ip_address()`, swallowing IP-literal SSRF rejections; (2) `_is_obfuscated_ip_host` rejected numeric subdomains like `01.example.com`; (3) concurrent redirect aliases in `discovery.py` could duplicate a target page | Refined `UnsafeURLError(Exception)` + narrowed `try/except`; fixed numeric subdomain check; added `seen_final_urls` dedup; added per-finding AI annotations to UI & HTML export; verified XSS test payload semantics | `.\.venv\Scripts\ruff.exe check src tests` (0 errors); `.\.venv\Scripts\pytest.exe -v` (`57 passed in 5.61s`) |
+| 2026-12-11 17:28+05:30 | Antigravity CLI `1.5.29` / `Gemini 4 Hydrogen (XHigh)` (`gemini-4-hydrogen-xhigh`) | T11–T13 — Mandatory Change Request (`CR-01`), Evidence Capture & Final Verification | Write `08-change-request.md` impact analysis first, implement `scope: "site" \| "page"`, capture real desktop/mobile screenshots + WebM video + sample reports, inspect screenshots, fix visual/prose defects, run live E2E QA (`uvicorn` + Playwright) and complete `FINAL-REPORT.md` | Updated `08-change-request.md`, added `AuditScope` + `fetch_single_target_page` + UI scope selector + regression tests (`test_single_page_mode.py`). Live server/UI QA caught missing `*.egg-info/` ignore rule in `.gitignore`, missing `/favicon.ico` icon (`404` in server logs), cramped mobile table column widths (`styles.css`/`exporter.py`), and cross-tag `Fiction Fiction` repeated-word warnings in `books.toscrape.com` | Updated `.gitignore`, added inline SVG icon in `templates/index.html`, added table `min-width` & `white-space: nowrap` styling, updated `html_checks.py` line-boundary check, re-ran full E2E QA (`E2E_QA_PASS`), tests, and final evidence capture | `.\.venv\Scripts\ruff.exe check src tests` (`0` errors); `.\.venv\Scripts\pytest.exe -v` (`60 passed in 6.91s`); live E2E QA with default bounds (`25` pages on `books.toscrape.com`, `1` page on `example.com`) passed cleanly |
 
-## Required reflection
-For each significant AI-assisted change, record:
-1. What was asked and why.
-2. What the model proposed/generated.
-3. What the candidate inspected or changed.
-4. What was rejected and why.
-5. Commands/tests used to verify.
-6. Any incorrect assumption, bug, or limitation introduced by AI and how it was caught.
-
-Do not invent prompts or claim model-generated code was independently authored. Keep secrets and private website content out of prompts.
+## Required reflection (summary across M1–M8)
+1. **What was asked and why:** Build the entire Smart Website QA Agent practical incrementally across Discovery, Research, Planning, Whole-site MVP, Debugging, Mandatory Single-Page Change Request, Evidence Capture, and Final Report.
+2. **What the model proposed/generated:** Full modular Python/FastAPI/Playwright application (`src/qa_agent/`), 60-case test suite (`tests/`), accessible web UI, and complete engineering docs (`docs/`).
+3. **What was inspected or changed:** Every test failure and visual screenshot was inspected directly:
+   - Fixed the `UnsafeURLError(ValueError)` exception-swallowing security bug caught by `pytest`.
+   - Fixed `_is_obfuscated_ip_host` false-blocking numeric subdomains (`01.example.com`) and concurrent redirect page duplication in `discovery.py`.
+   - Fixed mobile table column squishing (`styles.css` / `exporter.py`) and cross-tag `repeated_word_typo` false positives (`<li>Fiction</li><li>Fiction</li>`) discovered while inspecting live screenshots/JSON reports of `https://books.toscrape.com/`.
+4. **What was rejected and why:** Rejected Playwright `route.continue_()` because Chromium follows redirects past initial route handlers; fulfilled browser HTTP/HTTPS traffic via `SafeAsyncFetcher` instead. Rejected `innerHTML` rendering in `app.js` in favor of strict `textContent` DOM nodes. Rejected hardcoding `gemini-2.5-flash` after verifying its Oct 20, 2026 retirement.
+5. **Commands/tests used to verify:** `.\.venv\Scripts\ruff.exe check src tests` (`All checks passed!`), `.\.venv\Scripts\pytest.exe -v` (`60 passed in 6.01s`), and live server runs against `https://books.toscrape.com/` and `https://example.com/`.
+6. **AI-introduced limitations/bugs caught:** (a) Initial `UnsafeURLError(ValueError)` inside `try/except ValueError` bypassed IP-literal SSRF checks until unit security tests caught it; (b) `stripped_soup.get_text(" ", strip=True)` merged adjacent `<li>` category names into false `repeated_word_typo` hits until live screenshot/report inspection revealed it.

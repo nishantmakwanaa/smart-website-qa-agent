@@ -1,0 +1,471 @@
+{
+  "audit_id": "8829bee05563",
+  "submitted_url": "https://books.toscrape.com/",
+  "normalized_url": "https://books.toscrape.com/",
+  "scope": "site",
+  "status": "completed",
+  "started_at": "2026-12-11T11:48:40.582697Z",
+  "completed_at": "2026-12-11T11:48:57.065579Z",
+  "progress": {
+    "stage": "completed",
+    "message": "Audit complete.",
+    "pages_discovered": 5,
+    "pages_processed": 5
+  },
+  "summary": {
+    "pages_discovered": 5,
+    "pages_audited": 5,
+    "pages_failed": 0,
+    "browser_pages_checked": 2,
+    "total_findings": 17,
+    "by_severity": {
+      "medium": 8,
+      "low": 9
+    },
+    "by_category": {
+      "console": 2,
+      "metadata": 6,
+      "accessibility": 2,
+      "headings": 5,
+      "responsive": 2
+    },
+    "crawl_truncated": true
+  },
+  "pages": [
+    {
+      "url": "https://books.toscrape.com/",
+      "final_url": "https://books.toscrape.com/",
+      "status_code": 200,
+      "title": "All products | Books to Scrape - Sandbox",
+      "meta_description": null,
+      "h1_count": 1,
+      "word_count": 320,
+      "links_found": 94,
+      "images_found": 20,
+      "ctas": [
+        {
+          "text": "Books to Scrape",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Books",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Add to basket",
+          "tag": "button",
+          "destination": "GET https://books.toscrape.com/",
+          "destination_type": "form",
+          "is_external": false
+        },
+        {
+          "text": "Rip it Up and Start Again",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html",
+          "destination_type": "link",
+          "is_external": false
+        }
+      ],
+      "browser_checked": true,
+      "error": null
+    },
+    {
+      "url": "https://books.toscrape.com/index.html",
+      "final_url": "https://books.toscrape.com/index.html",
+      "status_code": 200,
+      "title": "All products | Books to Scrape - Sandbox",
+      "meta_description": null,
+      "h1_count": 1,
+      "word_count": 320,
+      "links_found": 94,
+      "images_found": 20,
+      "ctas": [
+        {
+          "text": "Books to Scrape",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Books",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Add to basket",
+          "tag": "button",
+          "destination": "GET https://books.toscrape.com/index.html",
+          "destination_type": "form",
+          "is_external": false
+        },
+        {
+          "text": "Rip it Up and Start Again",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html",
+          "destination_type": "link",
+          "is_external": false
+        }
+      ],
+      "browser_checked": true,
+      "error": null
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+      "final_url": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+      "status_code": 200,
+      "title": "Books | Books to Scrape - Sandbox",
+      "meta_description": null,
+      "h1_count": 1,
+      "word_count": 318,
+      "links_found": 94,
+      "images_found": 20,
+      "ctas": [
+        {
+          "text": "Books to Scrape",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Books",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Add to basket",
+          "tag": "button",
+          "destination": "GET https://books.toscrape.com/catalogue/category/books_1/index.html",
+          "destination_type": "form",
+          "is_external": false
+        },
+        {
+          "text": "Rip it Up and Start Again",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html",
+          "destination_type": "link",
+          "is_external": false
+        }
+      ],
+      "browser_checked": false,
+      "error": null
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "final_url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "status_code": 200,
+      "title": "Travel | Books to Scrape - Sandbox",
+      "meta_description": null,
+      "h1_count": 1,
+      "word_count": 226,
+      "links_found": 76,
+      "images_found": 11,
+      "ctas": [
+        {
+          "text": "Books to Scrape",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Books",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Add to basket",
+          "tag": "button",
+          "destination": "GET https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+          "destination_type": "form",
+          "is_external": false
+        }
+      ],
+      "browser_checked": false,
+      "error": null
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+      "final_url": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+      "status_code": 200,
+      "title": "Mystery | Books to Scrape - Sandbox",
+      "meta_description": null,
+      "h1_count": 1,
+      "word_count": 325,
+      "links_found": 95,
+      "images_found": 20,
+      "ctas": [
+        {
+          "text": "Books to Scrape",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Books",
+          "tag": "a",
+          "destination": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+          "destination_type": "link",
+          "is_external": false
+        },
+        {
+          "text": "Add to basket",
+          "tag": "button",
+          "destination": "GET https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+          "destination_type": "form",
+          "is_external": false
+        }
+      ],
+      "browser_checked": false,
+      "error": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "QA-0A54928E",
+      "check_key": "console_error",
+      "category": "console",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Browser console.error message(s) observed",
+      "page_url": "https://books.toscrape.com/",
+      "target_url": null,
+      "evidence": "Mixed Content: The page at 'https://books.toscrape.com/' was loaded over HTTPS, but requested an insecure script 'http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js'. This request has been blocked; the content must be served over HTTPS.",
+      "suggested_action": "Fix failing scripts, missing runtime assets, or console errors.",
+      "detected_at": "2026-12-11T11:48:53.656964Z"
+    },
+    {
+      "id": "QA-234BD81F",
+      "check_key": "console_error",
+      "category": "console",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Browser console.error message(s) observed",
+      "page_url": "https://books.toscrape.com/index.html",
+      "target_url": null,
+      "evidence": "Mixed Content: The page at 'https://books.toscrape.com/index.html' was loaded over HTTPS, but requested an insecure script 'http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js'. This request has been blocked; the content must be served ov",
+      "suggested_action": "Fix failing scripts, missing runtime assets, or console errors.",
+      "detected_at": "2026-12-11T11:48:56.396364Z"
+    },
+    {
+      "id": "QA-B428DB61",
+      "check_key": "duplicate_title",
+      "category": "metadata",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Duplicate <title> across multiple pages",
+      "page_url": "https://books.toscrape.com/",
+      "target_url": null,
+      "evidence": "Title 'All products | Books to Scrape - Sandbox' is shared by 2 pages: https://books.toscrape.com/, https://books.toscrape.com/index.html",
+      "suggested_action": "Write a distinct <title> for each unique page.",
+      "detected_at": "2026-12-11T11:48:44.405869Z"
+    },
+    {
+      "id": "QA-F5454973",
+      "check_key": "missing_meta_description",
+      "category": "metadata",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Missing or empty meta description",
+      "page_url": "https://books.toscrape.com/",
+      "target_url": null,
+      "evidence": "<meta name=\"description\"> is absent or has empty content.",
+      "suggested_action": "Add a concise meta description (50-160 characters) summarizing the page.",
+      "detected_at": "2026-12-11T11:48:44.087893Z"
+    },
+    {
+      "id": "QA-B58E24A2",
+      "check_key": "missing_meta_description",
+      "category": "metadata",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Missing or empty meta description",
+      "page_url": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+      "target_url": null,
+      "evidence": "<meta name=\"description\"> is absent or has empty content.",
+      "suggested_action": "Add a concise meta description (50-160 characters) summarizing the page.",
+      "detected_at": "2026-12-11T11:48:44.382970Z"
+    },
+    {
+      "id": "QA-D4CE4B34",
+      "check_key": "missing_meta_description",
+      "category": "metadata",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Missing or empty meta description",
+      "page_url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "target_url": null,
+      "evidence": "<meta name=\"description\"> is absent or has empty content.",
+      "suggested_action": "Add a concise meta description (50-160 characters) summarizing the page.",
+      "detected_at": "2026-12-11T11:48:44.351080Z"
+    },
+    {
+      "id": "QA-831BC628",
+      "check_key": "missing_meta_description",
+      "category": "metadata",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Missing or empty meta description",
+      "page_url": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+      "target_url": null,
+      "evidence": "<meta name=\"description\"> is absent or has empty content.",
+      "suggested_action": "Add a concise meta description (50-160 characters) summarizing the page.",
+      "detected_at": "2026-12-11T11:48:44.323855Z"
+    },
+    {
+      "id": "QA-5D30A31D",
+      "check_key": "missing_meta_description",
+      "category": "metadata",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "title": "Missing or empty meta description",
+      "page_url": "https://books.toscrape.com/index.html",
+      "target_url": null,
+      "evidence": "<meta name=\"description\"> is absent or has empty content.",
+      "suggested_action": "Add a concise meta description (50-160 characters) summarizing the page.",
+      "detected_at": "2026-12-11T11:48:44.286605Z"
+    },
+    {
+      "id": "QA-D3C62818",
+      "check_key": "missing_main_landmark",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "confirmed",
+      "title": "Page missing <main> landmark",
+      "page_url": "https://books.toscrape.com/",
+      "target_url": null,
+      "evidence": "No <main> or [role=\"main\"] element detected.",
+      "suggested_action": "Wrap primary page content in a semantic <main> landmark.",
+      "detected_at": "2026-12-11T11:48:53.489248Z"
+    },
+    {
+      "id": "QA-6BBE7D1D",
+      "check_key": "missing_main_landmark",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "confirmed",
+      "title": "Page missing <main> landmark",
+      "page_url": "https://books.toscrape.com/index.html",
+      "target_url": null,
+      "evidence": "No <main> or [role=\"main\"] element detected.",
+      "suggested_action": "Wrap primary page content in a semantic <main> landmark.",
+      "detected_at": "2026-12-11T11:48:56.235462Z"
+    },
+    {
+      "id": "QA-A5BC3CC3",
+      "check_key": "skipped_heading_level",
+      "category": "headings",
+      "severity": "low",
+      "confidence": "confirmed",
+      "title": "Heading hierarchy skips a level",
+      "page_url": "https://books.toscrape.com/",
+      "target_url": null,
+      "evidence": "Heading jumped from H1 to H3 ('A Light in the ...').",
+      "suggested_action": "Use <h2> instead of <h3> to preserve semantic order.",
+      "detected_at": "2026-12-11T11:48:44.087893Z"
+    },
+    {
+      "id": "QA-8FFA6A14",
+      "check_key": "skipped_heading_level",
+      "category": "headings",
+      "severity": "low",
+      "confidence": "confirmed",
+      "title": "Heading hierarchy skips a level",
+      "page_url": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+      "target_url": null,
+      "evidence": "Heading jumped from H1 to H3 ('Sharp Objects').",
+      "suggested_action": "Use <h2> instead of <h3> to preserve semantic order.",
+      "detected_at": "2026-12-11T11:48:44.382970Z"
+    },
+    {
+      "id": "QA-F2691371",
+      "check_key": "skipped_heading_level",
+      "category": "headings",
+      "severity": "low",
+      "confidence": "confirmed",
+      "title": "Heading hierarchy skips a level",
+      "page_url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "target_url": null,
+      "evidence": "Heading jumped from H1 to H3 ('It's Only the Himalayas').",
+      "suggested_action": "Use <h2> instead of <h3> to preserve semantic order.",
+      "detected_at": "2026-12-11T11:48:44.351080Z"
+    },
+    {
+      "id": "QA-A61CF333",
+      "check_key": "skipped_heading_level",
+      "category": "headings",
+      "severity": "low",
+      "confidence": "confirmed",
+      "title": "Heading hierarchy skips a level",
+      "page_url": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+      "target_url": null,
+      "evidence": "Heading jumped from H1 to H3 ('A Light in the ...').",
+      "suggested_action": "Use <h2> instead of <h3> to preserve semantic order.",
+      "detected_at": "2026-12-11T11:48:44.324709Z"
+    },
+    {
+      "id": "QA-BC6E0096",
+      "check_key": "skipped_heading_level",
+      "category": "headings",
+      "severity": "low",
+      "confidence": "confirmed",
+      "title": "Heading hierarchy skips a level",
+      "page_url": "https://books.toscrape.com/index.html",
+      "target_url": null,
+      "evidence": "Heading jumped from H1 to H3 ('A Light in the ...').",
+      "suggested_action": "Use <h2> instead of <h3> to preserve semantic order.",
+      "detected_at": "2026-12-11T11:48:44.286605Z"
+    },
+    {
+      "id": "QA-2A5EDA5C",
+      "check_key": "small_tap_target_mobile",
+      "category": "responsive",
+      "severity": "low",
+      "confidence": "heuristic",
+      "title": "Small interactive tap targets detected at mobile width",
+      "page_url": "https://books.toscrape.com/",
+      "target_url": null,
+      "evidence": "Targets < 24x24px: a(\"Home\" 37x16px), a(\"Travel\" 38x16px), a(\"Mystery\" 49x16px), a(\"Historical Fiction\" 103x16px), a(\"Sequential Art\" 87x16px)",
+      "suggested_action": "Ensure mobile buttons and links meet >=24x24px (ideally 44x44px) touch target sizing.",
+      "detected_at": "2026-12-11T11:48:53.656964Z"
+    },
+    {
+      "id": "QA-0A9AEE93",
+      "check_key": "small_tap_target_mobile",
+      "category": "responsive",
+      "severity": "low",
+      "confidence": "heuristic",
+      "title": "Small interactive tap targets detected at mobile width",
+      "page_url": "https://books.toscrape.com/index.html",
+      "target_url": null,
+      "evidence": "Targets < 24x24px: a(\"Home\" 37x16px), a(\"Travel\" 38x16px), a(\"Mystery\" 49x16px), a(\"Historical Fiction\" 103x16px), a(\"Sequential Art\" 87x16px)",
+      "suggested_action": "Ensure mobile buttons and links meet >=24x24px (ideally 44x44px) touch target sizing.",
+      "detected_at": "2026-12-11T11:48:56.396364Z"
+    }
+  ],
+  "limitations": [
+    "robots.txt returned HTTP 404; assuming default allow.",
+    "Crawl bounded by MAX_CRAWL_PAGES=5 and MAX_CRAWL_DEPTH=1; additional site pages were not crawled.",
+    "Link/image verification capped at 25 unique URLs (124 additional URL(s) not probed).",
+    "Browser checks ran on 2 of 5 page(s) due to MAX_BROWSER_PAGES=2."
+  ],
+  "ai_status": "disabled",
+  "ai_provider_label": null,
+  "ai_error": null,
+  "ai_enrichment": null,
+  "error": null
+}

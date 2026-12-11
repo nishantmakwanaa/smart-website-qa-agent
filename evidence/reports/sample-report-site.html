@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Report — https://books.toscrape.com/</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 1120px; padding: 0 1rem; color: #0f172a; line-height: 1.5; }
+    h1, h2, h3 { line-height: 1.25; }
+    .meta { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+    .ai-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 1rem; margin: 1.5rem 0; }
+    .pill { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-right: 0.4rem; background: #e2e8f0; }
+    .pill-critical, .pill-high { background: #fee2e2; color: #991b1b; }
+    .pill-medium { background: #fef3c7; color: #92400e; }
+    .pill-low, .pill-info { background: #e0f2fe; color: #075985; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; font-size: 0.9rem; }
+    th, td { border: 1px solid #e2e8f0; padding: 0.6rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+    td:nth-child(1), td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+    th { background: #f1f5f9; }
+    code { background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Website QA Report</h1>
+    <div class="meta">
+      <div><strong>Audit ID:</strong> <code>8829bee05563</code> | <strong>Scope:</strong> site</div>
+      <div><strong>Target URL:</strong> <code>https://books.toscrape.com/</code></div>
+      <div><strong>Status:</strong> completed | <strong>Started:</strong> 2026-12-11T11:48:40.582697+00:00</div>
+      <div><strong>Pages Discovered / Audited / Failed:</strong> 5 / 5 / 0 | <strong>Browser Checked:</strong> 2</div>
+      <div style="margin-top:0.5rem"><span class="pill pill-low">LOW: 9</span><span class="pill pill-medium">MEDIUM: 8</span></div>
+    </div>
+  </header>
+  <section class='ai-box'><h2>AI Enrichment</h2><p>Status: <strong>disabled</strong>. Deterministic checks completed cleanly.</p></section>
+  <section><h2>Limitations &amp; Notes</h2><ul><li>robots.txt returned HTTP 404; assuming default allow.</li><li>Crawl bounded by MAX_CRAWL_PAGES=5 and MAX_CRAWL_DEPTH=1; additional site pages were not crawled.</li><li>Link/image verification capped at 25 unique URLs (124 additional URL(s) not probed).</li><li>Browser checks ran on 2 of 5 page(s) due to MAX_BROWSER_PAGES=2.</li></ul></section>
+  <section>
+    <h2>Deterministic Findings (17)</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Severity</th><th>Category</th><th>Issue &amp; Page</th><th>Evidence</th><th>Suggested Action</th></tr>
+      </thead>
+      <tbody><tr><td><code>QA-0A54928E</code></td><td><span class="pill pill-medium">MEDIUM</span><br><small>confirmed</small></td><td>console</td><td><strong>Browser console.error message(s) observed</strong><br><small><code>https://books.toscrape.com/</code></small></td><td>Mixed Content: The page at &#x27;https://books.toscrape.com/&#x27; was loaded over HTTPS, but requested an insecure script &#x27;http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js&#x27;. This request has been blocked; the content must be served over HTTPS.</td><td>Fix failing scripts, missing runtime assets, or console errors.</td></tr>
+<tr><td><code>QA-234BD81F</code></td><td><span class="pill pill-medium">MEDIUM</span><br><small>confirmed</small></td><td>console</td><td><strong>Browser console.error message(s) observed</strong><br><small><code>https://books.toscrape.com/index.html</code></small></td><td>Mixed Content: The page at &#x27;https://books.toscrape.com/index.html&#x27; was loaded over HTTPS, but requested an insecure script &#x27;http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js&#x27;. This request has been blocked; the content must be served ov</td><td>Fix failing scripts, missing runtime assets, or console errors.</td></tr>
+<tr><td><code>QA-B428DB61</code></td><td><span class="pill pill-medium">MEDIUM</span><br><small>confirmed</small></td><td>metadata</td><td><strong>Duplicate &lt;title&gt; across multiple pages</strong><br><small><code>https://books.toscrape.com/</code></small></td><td>Title &#x27;All products | Books to Scrape - Sandbox&#x27; is shared by 2 pages: https://books.toscrape.com/, https://books.toscrape.com/index.html</td><td>Write a distinct &lt;title&gt; for each unique page.</td></tr>
+<tr><td><code>QA-F5454973</code></td><td><span class="pill pill-medium">MEDIUM</span><br><small>confirmed</small></td><td>metadata</td><td><strong>Missing or empty meta description</strong><br><small><code>https://books.toscrape.com/</code></small></td><td>&lt;meta name=&quot;description&quot;&gt; is absent or has empty content.</td><td>Add a concise meta description (50-160 characters) summarizing the page.</td></tr>
+<tr><td><code>QA-B58E24A2</code></td><td><span class="pill pill-medium">MEDIUM</span><br><small>confirmed</small></td><td>metadata</td><td><strong>Missing or empty meta description</strong><br><small><code>https://books.toscrape.com/catalogue/category/books/mystery_3/index.html</code></small></td><td>&lt;meta name=&quot;description&quot;&gt; is absent or has empty content.</td><td>Add a concise meta description (50-160 characters) summarizing the page.</td></tr>
+<tr><td><code>QA-D4CE4B34</code></td><td><span class="pill pill-medium">MEDIUM</span><br><small>confirmed</small></td><td>metadata</td><td><strong>Missing or empty meta description</strong><br><small><code>https://books.toscrape.com/catalogue/category/books/travel_2/index.html</code></small></td><td>&lt;meta name=&quot;description&quot;&gt; is absent or has empty content.</td><td>Add a concise meta description (50-160 characters) summarizing the page.</td></tr>
+<tr><td><code>QA-831BC628</code></td><td><span class="pill pill-medium">MEDIUM</span><br><small>confirmed</small></td><td>metadata</td><td><strong>Missing or empty meta description</strong><br><small><code>https://books.toscrape.com/catalogue/category/books_1/index.html</code></small></td><td>&lt;meta name=&quot;description&quot;&gt; is absent or has empty content.</td><td>Add a concise meta description (50-160 characters) summarizing the page.</td></tr>
+<tr><td><code>QA-5D30A31D</code></td><td><span class="pill pill-medium">MEDIUM</span><br><small>confirmed</small></td><td>metadata</td><td><strong>Missing or empty meta description</strong><br><small><code>https://books.toscrape.com/index.html</code></small></td><td>&lt;meta name=&quot;description&quot;&gt; is absent or has empty content.</td><td>Add a concise meta description (50-160 characters) summarizing the page.</td></tr>
+<tr><td><code>QA-D3C62818</code></td><td><span class="pill pill-low">LOW</span><br><small>confirmed</small></td><td>accessibility</td><td><strong>Page missing &lt;main&gt; landmark</strong><br><small><code>https://books.toscrape.com/</code></small></td><td>No &lt;main&gt; or [role=&quot;main&quot;] element detected.</td><td>Wrap primary page content in a semantic &lt;main&gt; landmark.</td></tr>
+<tr><td><code>QA-6BBE7D1D</code></td><td><span class="pill pill-low">LOW</span><br><small>confirmed</small></td><td>accessibility</td><td><strong>Page missing &lt;main&gt; landmark</strong><br><small><code>https://books.toscrape.com/index.html</code></small></td><td>No &lt;main&gt; or [role=&quot;main&quot;] element detected.</td><td>Wrap primary page content in a semantic &lt;main&gt; landmark.</td></tr>
+<tr><td><code>QA-A5BC3CC3</code></td><td><span class="pill pill-low">LOW</span><br><small>confirmed</small></td><td>headings</td><td><strong>Heading hierarchy skips a level</strong><br><small><code>https://books.toscrape.com/</code></small></td><td>Heading jumped from H1 to H3 (&#x27;A Light in the ...&#x27;).</td><td>Use &lt;h2&gt; instead of &lt;h3&gt; to preserve semantic order.</td></tr>
+<tr><td><code>QA-8FFA6A14</code></td><td><span class="pill pill-low">LOW</span><br><small>confirmed</small></td><td>headings</td><td><strong>Heading hierarchy skips a level</strong><br><small><code>https://books.toscrape.com/catalogue/category/books/mystery_3/index.html</code></small></td><td>Heading jumped from H1 to H3 (&#x27;Sharp Objects&#x27;).</td><td>Use &lt;h2&gt; instead of &lt;h3&gt; to preserve semantic order.</td></tr>
+<tr><td><code>QA-F2691371</code></td><td><span class="pill pill-low">LOW</span><br><small>confirmed</small></td><td>headings</td><td><strong>Heading hierarchy skips a level</strong><br><small><code>https://books.toscrape.com/catalogue/category/books/travel_2/index.html</code></small></td><td>Heading jumped from H1 to H3 (&#x27;It&#x27;s Only the Himalayas&#x27;).</td><td>Use &lt;h2&gt; instead of &lt;h3&gt; to preserve semantic order.</td></tr>
+<tr><td><code>QA-A61CF333</code></td><td><span class="pill pill-low">LOW</span><br><small>confirmed</small></td><td>headings</td><td><strong>Heading hierarchy skips a level</strong><br><small><code>https://books.toscrape.com/catalogue/category/books_1/index.html</code></small></td><td>Heading jumped from H1 to H3 (&#x27;A Light in the ...&#x27;).</td><td>Use &lt;h2&gt; instead of &lt;h3&gt; to preserve semantic order.</td></tr>
+<tr><td><code>QA-BC6E0096</code></td><td><span class="pill pill-low">LOW</span><br><small>confirmed</small></td><td>headings</td><td><strong>Heading hierarchy skips a level</strong><br><small><code>https://books.toscrape.com/index.html</code></small></td><td>Heading jumped from H1 to H3 (&#x27;A Light in the ...&#x27;).</td><td>Use &lt;h2&gt; instead of &lt;h3&gt; to preserve semantic order.</td></tr>
+<tr><td><code>QA-2A5EDA5C</code></td><td><span class="pill pill-low">LOW</span><br><small>heuristic</small></td><td>responsive</td><td><strong>Small interactive tap targets detected at mobile width</strong><br><small><code>https://books.toscrape.com/</code></small></td><td>Targets &lt; 24x24px: a(&quot;Home&quot; 37x16px), a(&quot;Travel&quot; 38x16px), a(&quot;Mystery&quot; 49x16px), a(&quot;Historical Fiction&quot; 103x16px), a(&quot;Sequential Art&quot; 87x16px)</td><td>Ensure mobile buttons and links meet &gt;=24x24px (ideally 44x44px) touch target sizing.</td></tr>
+<tr><td><code>QA-0A9AEE93</code></td><td><span class="pill pill-low">LOW</span><br><small>heuristic</small></td><td>responsive</td><td><strong>Small interactive tap targets detected at mobile width</strong><br><small><code>https://books.toscrape.com/index.html</code></small></td><td>Targets &lt; 24x24px: a(&quot;Home&quot; 37x16px), a(&quot;Travel&quot; 38x16px), a(&quot;Mystery&quot; 49x16px), a(&quot;Historical Fiction&quot; 103x16px), a(&quot;Sequential Art&quot; 87x16px)</td><td>Ensure mobile buttons and links meet &gt;=24x24px (ideally 44x44px) touch target sizing.</td></tr></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Audited Pages (5)</h2>
+    <table>
+      <thead>
+        <tr><th>URL</th><th>Status</th><th>Title</th><th>H1s</th><th>Links / Imgs</th><th>Detected CTAs</th></tr>
+      </thead>
+      <tbody><tr><td><code>https://books.toscrape.com/</code></td><td>200</td><td>All products | Books to Scrape - Sandbox</td><td>1</td><td>94 / 20</td><td>Books to Scrape -&gt; https://books.toscrape.com/index.html, Books -&gt; https://books.toscrape.com/catalogue/category/books_1/index.html, Add to basket -&gt; GET https://books.toscrape.com/, Rip it Up and Start Again -&gt; https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html</td></tr>
+<tr><td><code>https://books.toscrape.com/index.html</code></td><td>200</td><td>All products | Books to Scrape - Sandbox</td><td>1</td><td>94 / 20</td><td>Books to Scrape -&gt; https://books.toscrape.com/index.html, Books -&gt; https://books.toscrape.com/catalogue/category/books_1/index.html, Add to basket -&gt; GET https://books.toscrape.com/index.html, Rip it Up and Start Again -&gt; https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html</td></tr>
+<tr><td><code>https://books.toscrape.com/catalogue/category/books_1/index.html</code></td><td>200</td><td>Books | Books to Scrape - Sandbox</td><td>1</td><td>94 / 20</td><td>Books to Scrape -&gt; https://books.toscrape.com/index.html, Books -&gt; https://books.toscrape.com/catalogue/category/books_1/index.html, Add to basket -&gt; GET https://books.toscrape.com/catalogue/category/books_1/index.html, Rip it Up and Start Again -&gt; https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html</td></tr>
+<tr><td><code>https://books.toscrape.com/catalogue/category/books/travel_2/index.html</code></td><td>200</td><td>Travel | Books to Scrape - Sandbox</td><td>1</td><td>76 / 11</td><td>Books to Scrape -&gt; https://books.toscrape.com/index.html, Books -&gt; https://books.toscrape.com/catalogue/category/books_1/index.html, Add to basket -&gt; GET https://books.toscrape.com/catalogue/category/books/travel_2/index.html</td></tr>
+<tr><td><code>https://books.toscrape.com/catalogue/category/books/mystery_3/index.html</code></td><td>200</td><td>Mystery | Books to Scrape - Sandbox</td><td>1</td><td>95 / 20</td><td>Books to Scrape -&gt; https://books.toscrape.com/index.html, Books -&gt; https://books.toscrape.com/catalogue/category/books_1/index.html, Add to basket -&gt; GET https://books.toscrape.com/catalogue/category/books/mystery_3/index.html</td></tr></tbody>
+    </table>
+  </section>
+</body>
+</html>
